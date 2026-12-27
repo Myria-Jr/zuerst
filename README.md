@@ -1,5 +1,46 @@
 # Zuerst
 
+**Good food starts with what you already have.**
+
+Zuerst is a German-language kitchen companion by Kiesel Studio. Pick up to three ingredients, confirm what's in your kitchen and find a simple meal for two, planned for 20 minutes or less.
+
+[Open Zuerst](https://zuerst.vercel.app/) · [Start cooking](https://zuerst.vercel.app/kochen/) · [Kiesel Studio](https://kieselstudio.com)
+
+## What it does
+
+- A shared local catalogue of 216 recipes, with ingredient matching and dietary preferences.
+- Pantry, favourites, weekly meal planning and a shopping list.
+- Free, account-free core features with local data; optional manual account backups.
+- Web, Android and iOS implementations share the same recipe catalogue.
+- Personal data controls, local export and import, and optional device-permission-dependent features.
+
+Recipe timings are estimates. Check ingredients and allergens yourself. Browser access does not provide health-device measurements.
+
+## Run locally
+
+Requires Node.js 22.13 or newer. From this repository's root:
+
+```sh
+npm ci
+npm run dev
+```
+
+Open [localhost:3000](http://localhost:3000). Run `npm test` for catalogue and matching tests, or `npm run build` for the static web export. Native setup details are retained below.
+
+## Project documentation
+
+- [Product](PRODUCT.md)
+- [Design](DESIGN.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Product strategy](docs/PRODUCT-STRATEGY.md)
+
+**Free access:** Kiesel's current product direction is free use. The prior German development notes below retain historical studio names, old Plus pricing concepts and technical payment/backup details for reference. They are not a current paid offer. This documentation update does not itself alter app code, billing or deployment.
+
+<details>
+<summary>German development documentation — existing release and technical notes</summary>
+
+# Zuerst
+
 Deutschsprachige App von Vora (Studio-Arbeitsname im Projekt Odkaz Labs): Wähle bis zu drei Zutaten, bestätige, was du noch da hast, und erhalte ein Gericht für zwei Personen in höchstens 20 Minuten. Web, Android und iOS verwenden denselben Katalog mit 216 Rezepten. Die Kernfunktionen laufen lokal ohne Konto. Eine freiwillige Anmeldung ermöglicht manuelle Cloud-Sicherungen.
 
 ## Lokal starten
@@ -79,3 +120,5 @@ Der verbundene Git-Build auf Vercel verwendet `node scripts/fetch-apk.mjs && npm
 `npm run build` lädt und prüft die 1,9-MB-MobileNet-Gewichte automatisch per SHA-256; sie werden mit der statischen App ausgeliefert. Fotos bleiben lokal. Quellen/Lizenzen unter `public/licenses/`, Lebensmitteldaten in `shared/foods.json`. `server/BILLING-HANDOFF.md` beschreibt sichere Stripe-Konfiguration und API-Vertrag. Geheimnisse gehören ausschließlich in Server-Umgebungsvariablen.
 
 Für iOS sind Mac und Xcode 26 nötig. Persönliche Gerätetests sind mit einer kostenlosen Apple-ID möglich; App Store und TestFlight erfordern das Apple Developer Program. Der Simulator-Build wird im GitHub-Workflow geprüft.
+
+</details>
